@@ -13,10 +13,15 @@ LINE = "I was five minutes early, then my dog sat on the laptop, emailed the dra
 
 
 def main():
+    # The entry contract: exactly one line, 104 characters, no newline.
+    assert "\n" not in LINE and len(LINE) == 104, "entry line must be one 104-char line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read back what was written: the file must hold exactly the line.
+    with open(os.path.join(out_dir, "entry.txt"), encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt does not match the entry line"
     print(LINE)
 
 
